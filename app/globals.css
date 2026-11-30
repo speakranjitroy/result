@@ -1,0 +1,226 @@
+body {
+  background: #fff;
+  color: #212529;
+}
+
+/* ---------- Header (logo + two lines) ---------- */
+.site-header {
+  text-align: center;
+  padding-top: 14px;
+}
+.site-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+.site-logo-placeholder {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto;
+  background: #9e9fa1;
+  color: #000;
+  font: 700 9px/1.3 var(--font-opensans), sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+/* Page 1 (check form) */
+.site-title {
+  font-family: var(--font-opensans), sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  color: #000;
+  margin: 20px 0 0;
+  line-height: 1.3;
+}
+.site-subtitle {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #000;
+  margin: 6px 0 0;
+}
+/* Page 2 (result) */
+.site-header.result-header { padding-top: 19px; }
+.result-header .site-title {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 21px;
+  margin-top: 6px;
+}
+.result-header .site-subtitle { margin-top: 2px; }
+
+/* ---------- Check result card ---------- */
+.check-wrap {
+  max-width: 551px;
+  margin: 49px auto 40px;
+  padding: 0 12px;
+  box-sizing: content-box;
+}
+.check-card {
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.check-card-header {
+  background: #0d6efd;
+  color: #fff;
+  text-align: center;
+  font-family: var(--font-opensans), sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 10px 12px;
+  line-height: 1.35;
+}
+.check-card-body { padding: 13px 14px 14px; }
+.check-card-body .form-label {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #212529;
+}
+.check-card-body .form-control {
+  font-size: 14px;
+  height: 33px;
+  padding: 4px 11px;
+}
+.check-card-body .field { margin-bottom: 11px; }
+.captcha-box {
+  background: #f8f9fa;
+  border: 2px dashed #dee2e6;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 21px;
+  color: #212529;
+  padding: 13px 10px;
+  margin-bottom: 8px;
+  user-select: none;
+  letter-spacing: .2px;
+}
+.captcha-help {
+  font-size: 12px;
+  color: #6c757d;
+  margin-top: 6px;
+}
+.check-btn {
+  width: 100%;
+  margin-top: 13px;
+  font-family: var(--font-opensans), sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  height: 33px;
+  padding: 0 12px;
+  background: #0d6efd;
+  border-color: #0d6efd;
+}
+
+/* ---------- Result card ---------- */
+.result-wrap {
+  max-width: 1116px;
+  margin: 43px auto 0;
+  padding: 0 12px;
+  box-sizing: content-box;
+}
+.result-card {
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.result-card-header {
+  background: #198754;
+  color: #fff;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 500;
+  padding: 9px 12px;
+  line-height: 1.4;
+}
+.result-card-body { padding: 14px 14px 27px; }
+.result-section-title {
+  font-size: 17px;
+  font-weight: 500;
+  margin: 0 0 2px;
+}
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0;
+}
+.info-table th,
+.info-table td {
+  border: 1px solid #dee2e6;
+  padding: 7px 7px;
+  font-size: 14px;
+  vertical-align: middle;
+  height: 35px;
+}
+.info-table th { font-weight: 700; width: 39%; }
+.info-table.vacancy th { width: 50%; }
+.info-table td {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 400;
+  color: #000;
+}
+.marks-title { margin-top: 32px; }
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.marks-table th {
+  background: #212529;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 7px 7px;
+  border: 1px solid #373b3e;
+  text-align: left;
+}
+.marks-table td {
+  border: 1px solid #dee2e6;
+  padding: 8px 7px;
+  font-size: 14px;
+}
+.marks-table td.bold { font-weight: 700; }
+.status-bar {
+  margin-top: 15px;
+  background: #d1e7dd;
+  border: 1px solid #a3cfbb;
+  border-radius: 6px;
+  text-align: center;
+  padding: 12px 12px;
+}
+.status-badge {
+  display: inline-block;
+  background: #198754;
+  color: #fff;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: .2px;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 11px;
+  padding: 20px 12px 24px;
+  line-height: 1.75;
+}
+.site-footer .f1 { color: #000; }
+.site-footer .f2 { color: #8a8a8a; }
+
+@media (max-width: 767.98px) {
+  .result-col + .result-col { margin-top: 20px; }
+  .marks-scroll { overflow-x: auto; }
+  .check-wrap { margin-top: 36px; }
+}
+
+/* ---------- Admin ---------- */
+.admin-body { background: #f5f6f8; min-height: 100vh; }
+.admin-table td, .admin-table th { font-size: 13px; white-space: nowrap; }
