@@ -7,13 +7,18 @@ export default function ResultsDashboard() {
   const [rows, setRows] = useState(null);
   const [q, setQ] = useState('');
   const [msg, setMsg] = useState('');
+  const [health, setHealth] = useState(null);
 
   async function load() {
     const r = await fetch('/api/admin/results', { cache: 'no-store' });
     if (r.status === 401) return (window.location.href = '/admin/login');
+    if (!r.ok) { setRows([]); setMsg('Could not load results from the database.'); return; }
     setRows((await r.json()).results || []);
   }
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    fetch('/api/admin/health', { cache: 'no-store' }).then((r) => r.json()).then(setHealth).catch(() => {});
+  }, []);
 
   const filtered = useMemo(() => {
     if (!rows) return [];
@@ -55,6 +60,14 @@ export default function ResultsDashboard() {
         <button className="btn btn-outline-success btn-sm" onClick={exportExcel} disabled={!rows?.length}>Export Excel</button>
         <button className="btn btn-outline-danger btn-sm" onClick={delAll} disabled={!rows?.length}>Delete All</button>
       </div>
+      {health && !health.ok && (
+        <div className="alert alert-danger small">
+          <strong>Database connection failed:</strong> {health.error}
+        </div>
+      )}
+      {health?.backend === 'local-file' && (
+        <div className="alert alert-warning small">{health.note}</div>
+      )}
       {msg && <div className="alert alert-info py-2 small">{msg}</div>}
       <input className="form-control mb-3" placeholder="Search by roll no, name, status…" value={q} onChange={(e) => setQ(e.target.value)} />
 

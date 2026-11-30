@@ -16,7 +16,13 @@ export async function POST(req) {
   if (!(await verifyCaptcha(token, answer))) {
     return NextResponse.json({ error: 'Incorrect answer to the security check. Please try again.', captcha: true }, { status: 400 });
   }
-  const rec = await db.getResult(roll);
+  let rec;
+  try {
+    rec = await db.getResult(roll);
+  } catch (e) {
+    console.error('[result] lookup failed:', e?.message || e);
+    return NextResponse.json({ error: 'The result server is temporarily unavailable. Please try again later.' }, { status: 503 });
+  }
   if (!rec || normName(rec.name) !== normName(name)) {
     return NextResponse.json({ error: 'No result found for the given Roll Number and Candidate Name. Please check the details and try again.' }, { status: 404 });
   }
